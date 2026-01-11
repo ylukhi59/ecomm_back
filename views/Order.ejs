@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Place Order</title>
+</head>
+<body>
+    <h1>Place an Order</h1>
+    <form action="/Order/addOrder" method="POST">
+        <label for="ContactEmail">Contact Email:</label><br />
+        <input type="email" name="ContactEmail" id="ContactEmail" placeholder="Email" required /><br /><br />
+
+        <!-- Hidden inputs for user and products -->
+        <input type="texrt" name="user" id="user" />
+        <input  type="text" name="products" id="products" />
+
+        <label for="Flat">Flat:</label><br />
+        <input type="text" name="Address.Flat" id="Flat" placeholder="Flat" required /><br /><br />
+
+        <label for="Appartment">Apartment:</label><br />
+        <input type="text" name="Address.Appartment" id="Appartment" placeholder="Apartment" required /><br /><br />
+
+        <label for="City">City:</label><br />
+        <input type="text" name="Address.City" id="City" placeholder="City" required /><br /><br />
+
+        <label for="PostalCode">Postal Code:</label><br />
+        <input type="text" name="Address.PostalCode" id="PostalCode" placeholder="Postal Code" required /><br /><br />
+
+        <label for="Country">Country:</label><br />
+        <input type="text" name="Address.Country" id="Country" placeholder="Country" required /><br /><br />
+
+        <label for="totalAmount">Total Amount:</label><br />
+        <input type="number" name="totalAmount" id="totalAmount" placeholder="Total Amount" required /><br /><br />
+
+        <label for="status">Order Status:</label><br />
+        <select name="status" id="status">
+            <option value="pending">Pending</option>
+            <option value="Ready to Ship">Ready to Ship</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+        </select><br /><br />
+
+        <button type="submit">Add Order</button>
+    </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Extract product ID from BuyNowToken in sessionStorage
+            const buyNowTokenData = sessionStorage.getItem("BuyNowToken");
+            if (buyNowTokenData) {
+                try {
+                    const buyNowTokenObj = JSON.parse(buyNowTokenData);
+                    if (buyNowTokenObj.token) {
+                        document.getElementById("products").value = buyNowTokenObj.token;
+                    }
+                } catch (e) {
+                    console.error("Invalid BuyNowToken JSON", e);
+                }
+            }
+
+            // Extract user email from UserAuth in sessionStorage
+            const userAuthData = sessionStorage.getItem("UserAuth");
+            if (userAuthData) {
+                try {
+                    const userAuthObj = JSON.parse(userAuthData);
+                    if (userAuthObj.Id) {
+                        document.getElementById("user").value = userAuthObj.Id;
+                        document.getElementById("ContactEmail").value = userAuthObj.Id; // autofill email input
+                    }
+                } catch (e) {
+                    console.error("Invalid UserAuth JSON", e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

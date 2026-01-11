@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <h2>Admin Data</h2>
+    <button><a href="/register">Add user</a></button>
+
+    <table border="2">
+        <tr>
+            <th>Id</th>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Role</th>
+            <th>Email</th>
+            <th>Password</th>
+        </tr>
+
+
+        <% user.map((item,index) => { %>
+            <tr>
+               <td> <%- index + 1 %> </td>
+                <td> <%- item.FirstName%> </td>
+                <td> <%- item.LastName %> </td>
+                <td> <%- item.Role %> </td>
+                <td> <%- item.Email %> </td>
+                <td> <%- item.Password %> </td>
+            </tr>
+        <% })%>
+
+        
+    </table>
+
+    
+</body>
+</html>
+
+
+
